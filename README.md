@@ -181,6 +181,6 @@ Os testes foram realizados em ambiente virtual próprio e isolado, utilizando m�
 
 ---
 
-**Autor:** MarceloJr25
+**Autor:** Marcelo Junior
 
-**Formação:** DIO — Fundamentos de C
+**Formação:** DIO — Fundamentos de Cibersegurança
