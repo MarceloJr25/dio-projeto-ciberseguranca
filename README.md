@@ -1,110 +1,121 @@
-# Projeto de Cibersegurança — DIO
+# FTP Security Lab
 
-Laboratórios práticos de cibersegurança desenvolvidos como parte dos desafios da formação da Digital Innovation One (DIO).
+> Um laboratório prático de análise de segurança e auditoria de autenticação FTP.
 
-## Objetivos
+Este projeto documenta a montagem de um ambiente controlado para estudar reconhecimento de serviços, autenticação FTP e identificação de possíveis fragilidades em configurações de rede.
 
-- Praticar conceitos de segurança da informação.
-- Conhecer ferramentas de análise e auditoria de redes.
-- Identificar serviços e possíveis vulnerabilidades.
-- Desenvolver simulações educativas de ameaças.
-- Aplicar conceitos de análise de vulnerabilidades e mitigação.
+A proposta é trabalhar diretamente com ferramentas utilizadas em auditorias de segurança, registrar os resultados obtidos e compreender como reduzir os riscos identificados.
 
-## Projeto 1 — Laboratório com Kali Linux, Metasploitable 2 e Medusa
+## 01. Ambiente de laboratório
 
-### Ambiente utilizado
+O ambiente foi construído no Oracle VirtualBox, utilizando duas máquinas virtuais conectadas por uma rede isolada (*Host-only*).
 
-| Componente | Configuração |
-|---|---|
-| Sistema de análise | Kali Linux |
-| Sistema vulnerável | Metasploitable 2 |
-| Virtualização | Oracle VirtualBox |
-| Rede | Host-only |
-| IP do Kali | 192.168.56.102 |
-| IP do Metasploitable | 192.168.56.101 |
+| Máquina | Sistema | Endereço IP |
+|---|---|---|
+| Máquina de análise | Kali Linux | `192.168.56.102` |
+| Máquina de testes | Metasploitable 2 | `192.168.56.101` |
 
-### Ferramentas
+**Isolamento:** os testes são realizados exclusivamente entre as máquinas virtuais do laboratório.
 
-- Nmap: identificação de hosts, portas e serviços.
-- Medusa: ferramenta de auditoria de autenticação.
-- FTP: serviço utilizado na primeira etapa do laboratório.
+## 02. Ferramentas utilizadas
 
-### Atividades realizadas
+- **Nmap:** reconhecimento de portas e identificação de serviços.
+- **Medusa:** auditoria de autenticação.
+- **FTP:** protocolo utilizado como objeto de estudo.
+- **VirtualBox:** virtualização e isolamento do ambiente.
 
-- [x] Criação das máquinas virtuais.
-- [x] Configuração da rede Host-only.
-- [x] Teste de conectividade entre as máquinas.
-- [x] Identificação do serviço FTP com Nmap.
-- [x] Verificação do módulo FTP do Medusa.
-- [x] Criação de uma wordlist de laboratório.
-- [x] Teste manual de autenticação FTP.
-- [ ] Auditoria controlada de autenticação com Medusa.
-- [ ] Testes com DVWA.
-- [ ] Enumeração e auditoria SMB.
-- [ ] Documentação das medidas de mitigação.
+## 03. Reconhecimento inicial
 
-### Primeiro reconhecimento de rede
+O primeiro passo foi verificar a conectividade entre as máquinas e identificar os serviços disponíveis no alvo.
 
 Comando utilizado:
+
+```bash
+ping -c 4 192.168.56.101
+```
+
+Para identificar o serviço FTP:
 
 ```bash
 nmap -sV -p 21 192.168.56.101
 ```
 
-Resultado observado:
+### Resultado encontrado
 
-- Porta: 21/tcp
-- Estado: open
-- Serviço: FTP
-- Versão identificada: vsftpd 2.3.4
+| Informação | Resultado |
+|---|---|
+| Host | `192.168.56.101` |
+| Porta | `21/tcp` |
+| Estado | Open |
+| Serviço | FTP |
+| Versão | vsftpd 2.3.4 |
 
-### Medusa
+A porta 21 estava aberta, indicando que o serviço FTP estava disponível para análise.
 
-Versão instalada: 2.3.
+## 04. Preparação do Medusa
 
-Módulo FTP identificado: ftp.mod.
+O Medusa foi utilizado como ferramenta de auditoria de autenticação.
 
-Comandos utilizados para verificar a ferramenta:
+Versão instalada: `2.3`
+
+Verificação dos módulos disponíveis:
 
 ```bash
 medusa -d
+```
+
+Consulta das opções do módulo FTP:
+
+```bash
 medusa -M ftp -q
 ```
 
-### Evidências
+O módulo `ftp.mod` foi localizado e suas opções foram verificadas.
 
-As capturas de tela das atividades serão organizadas na pasta `evidencias/`.
+Também foi criada uma pequena wordlist com senhas fictícias para uso no laboratório.
 
-## Projeto 2 — Simulação de malware com Python
+## 05. Validação manual do FTP
 
-Status: planejado.
+Antes da auditoria automatizada, foi realizada uma conexão manual para verificar o funcionamento do serviço.
 
-Objetivos:
-- Desenvolver uma simulação educativa de ransomware.
-- Criar uma demonstração visível de captura de teclas, sem furtividade ou envio de dados.
-- Documentar mecanismos de defesa e prevenção.
+```bash
+ftp 192.168.56.101
+```
 
-## Projeto 3 — Agente de IA para análise de vulnerabilidades
+A autenticação de laboratório foi realizada com sucesso.
 
-Status: planejado.
+O comando `ls` confirmou que o servidor permitia listar o diretório remoto, retornando uma pasta chamada `vulnerable`.
 
-Objetivos:
-- Desenvolver uma skill de análise de vulnerabilidades.
-- Identificar problemas em códigos vulneráveis.
-- Recomendar correções seguindo boas práticas de AppSec.
-- Documentar testes e resultados.
+## 06. Evidências
 
-## Segurança e escopo
+As capturas de tela registram as etapas executadas durante a montagem e validação do ambiente.
 
-Todas as atividades práticas são realizadas em ambiente virtual isolado e controlado, utilizando máquinas destinadas a testes de segurança.
+As imagens serão organizadas em:
 
-Nenhum sistema de terceiros é alvo das atividades.
+`evidencias/`
 
-## Aprendizados
+## 07. Próximas etapas
 
-Este repositório documenta a evolução prática dos conhecimentos em cibersegurança, incluindo reconhecimento de rede, identificação de serviços, auditoria de autenticação, análise de vulnerabilidades e mitigação.
+- [x] Preparação das máquinas virtuais.
+- [x] Configuração da rede isolada.
+- [x] Teste de conectividade.
+- [x] Reconhecimento do serviço FTP com Nmap.
+- [x] Instalação e verificação do Medusa.
+- [x] Criação da wordlist.
+- [x] Validação manual do FTP.
+- [ ] Auditoria controlada de autenticação.
+- [ ] Análise do DVWA.
+- [ ] Enumeração e análise do SMB.
+- [ ] Recomendações de mitigação.
+
+## 08. Considerações de segurança
+
+O ambiente utiliza uma máquina intencionalmente vulnerável. Por isso, permanece isolado de redes externas.
+
+O objetivo é compreender técnicas de auditoria e, principalmente, identificar medidas que ajudam a proteger serviços de autenticação.
 
 ---
 
 **Autor:** MarceloJr25  
-**Formação:** Digital Innovation One (DIO)
+**Formação:** Digital Innovation One — DIO  
+**Projeto:** Laboratório prático de cibersegurança
